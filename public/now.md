@@ -5,17 +5,15 @@
 
 Last updated: 2026-11
 
-- running    Afrogenitor, the Cape Town software engineering company I
-             founded in 2026. Senior engineering, on contract or
-             embedded. https://afrogenitor.com
-- building   BYO Pulse, a city-parameterised civic platform.
-             Bulawayo is live; the next city is warming up. https://byopulse.com
-- growing    uVelaphi, the Digital Ancestor: 1,100+ customs, names,
-             dishes, and garments, and counting. https://uvelaphi.com
-- embedded   as a senior engineer with a Cape Town product agency,
-             through Afrogenitor: client delivery, technical discovery,
-             and AI governance.
-- exploring  agentic systems that earn trust: grounded answers, eval
-             gates in CI, humans in the loop.
-- for-work   contracts, embedded engineering, and advisory go through
-             Afrogenitor. https://afrogenitor.com/#contact
+- running    Afrogenitor, a software engineering company in Cape Town.
+             Contract and embedded work. https://afrogenitor.com
+- building   BYO Pulse, a civic information platform. Bulawayo is live
+             and more cities are planned. https://byopulse.com
+- growing    uVelaphi, a library of African customs, names, dishes and
+             garments. 1,100+ entries so far. https://uvelaphi.com
+- embedded   with a product agency in Cape Town as a senior engineer,
+             through Afrogenitor.
+- exploring  agentic systems with grounded answers, evals in CI and
+             human review.
+- for-work   contract and embedded work goes through Afrogenitor.
+             https://afrogenitor.com/#contact

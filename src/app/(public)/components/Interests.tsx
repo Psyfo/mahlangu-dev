@@ -8,17 +8,17 @@ const interests = [
   {
     title: 'AI Engineering & Agentic Systems',
     description:
-      'Building AI-native software: agentic workflows, retrieval and knowledge graphs, and LLMs wired into real backend systems — with explainability and human oversight designed in from the start.',
+      'Agentic workflows, retrieval, knowledge graphs, and LLMs connected to real backend systems, with explainability and human oversight built in.',
   },
   {
     title: 'Distributed Systems & Real-Time Data',
     description:
-      'Event-driven architectures, streaming pipelines, and the operational discipline that keeps high-throughput systems reliable at scale.',
+      'Event-driven architectures, streaming pipelines, and the operations work that keeps high-throughput systems reliable.',
   },
   {
-    title: 'Personal Curiosities',
+    title: 'Side Interests',
     description:
-      'Web3 and decentralised infrastructure, applied statistics, and local-first AI — explored off the clock, occasionally escaping into side projects.',
+      'Web3 and decentralised infrastructure, applied statistics, and local-first AI. Mostly outside work, sometimes as side projects.',
   },
 ];
 

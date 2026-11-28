@@ -36,34 +36,29 @@ const projects: Project[] = [
     },
     description: (
       <>
-        Bulawayo&rsquo;s civic utility: official city information, aggregated so
-        a resident can answer{' '}
-        <em>
-          Where do I go? Who do I call? How do I do this? What&rsquo;s happening
-          nearby?
-        </em>{' '}
-        Fast on any phone, without an account: 800+ mapped places, council
-        notices, events, and per-suburb pages.
+        A civic information site for Bulawayo. It gathers official city
+        information in one place: 800+ mapped places, council notices, events
+        and a page for every suburb. It works on any phone and needs no
+        account.
       </>
     ),
     highlights: [
       {
-        label: 'Grounded agent',
-        text: 'Ask Byo answers only from the site’s own sourced corpus. Out-of-corpus questions get a refusal that routes back to search, never a guess; answers are link-free by design, with sources rendered as verifiable chips.',
+        label: 'Ask Byo',
+        text: "The assistant answers only from the site's own sourced data. If the answer is not there it says so and sends you to search. Sources are shown with every answer.",
       },
       {
-        label: 'Curated pipeline',
-        text: 'Daily scrapers open refresh PRs, LLM enrichment passes machine gates and golden-case evals in CI, community submissions wait for human moderation, and every surface shows its source and checked date.',
+        label: 'Data pipeline',
+        text: "Scrapers refresh the data daily through pull requests, and automated checks run in CI before anything merges. Community submissions are moderated by a person. Every item shows its source and the date it was last checked.",
       },
     ],
     tags: [
       'Next.js',
       'TypeScript',
       'Tailwind CSS',
-      'Neon Postgres',
+      'PostgreSQL',
       'Drizzle',
       'Groq',
-      'Vercel',
     ],
   },
   {
@@ -79,20 +74,19 @@ const projects: Project[] = [
     },
     description: (
       <>
-        The Digital Ancestor: the customs of a continent, recorded for a
-        generation raised between worlds. 1,100+ entries across customs, names,
-        dishes, and garments answer what to do, when, with whom, and above all{' '}
-        <em>why</em>.
+        A library of African customs for people raised between cultures.
+        1,100+ entries on customs, names, dishes and garments explain what to
+        do, when, with whom and why.
       </>
     ),
     highlights: [
       {
-        label: 'Labelled by trust',
-        text: 'Every entry shows how far it has been verified, from an AI-aggregated first draft, to community-affirmed, to elder-verified. A machine draft never poses as settled knowledge, and the conversational Ask the Elder ships as a clearly marked preview.',
+        label: 'Verification levels',
+        text: "Each entry shows how far it has been verified: AI-aggregated draft, community-affirmed, or elder-verified. Ask the Elder, the chat feature, is marked as a preview.",
       },
       {
-        label: 'Built for the diaspora',
-        text: 'Multiple countries and peoples are the point, not the exception. A guided path narrows a continent of customs down to your moment, and a Name Decoder reads what any African name carries.',
+        label: 'Across countries',
+        text: "Entries cover many countries and peoples. A guided path narrows the library down to your situation, and the Name Decoder explains the meaning behind an African name.",
       },
     ],
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -108,9 +102,9 @@ const projects: Project[] = [
     },
     description: (
       <>
-        Design-led marketing sites and storefronts for studios, boutiques, and
-        clinics, delivered end to end: architecture, build, and deploy. Private
-        repositories, public live sites.
+        Marketing sites and online stores for studios, boutiques and clinics,
+        from architecture through to deployment. The repositories are private
+        and the sites are live.
       </>
     ),
     clients: [

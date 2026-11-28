@@ -13,10 +13,6 @@ export const TOPICS = {
     label: 'Project or contract',
     eyebrow: 'Project or contract',
   },
-  career: {
-    label: 'Career or mentoring question',
-    eyebrow: 'Career question',
-  },
   hello: {
     label: 'Something else',
     eyebrow: 'General',
@@ -159,7 +155,7 @@ export function contactEmailHtml(record: ContactRecord) {
 <tr>
 <td width="96" style="padding:16px 0 16px 16px;vertical-align:middle;"><img src="${sealSrc}" width="96" height="96" alt="Seal ${record.hex}" style="display:block;border:0;"></td>
 <td style="padding:16px;vertical-align:middle;">
-<div style="font-family:${TEXT};font-size:15px;font-weight:600;color:${C.bone};">Received through the personal site.</div>
+<div style="font-family:${TEXT};font-size:15px;font-weight:600;color:${C.bone};">Received through mahlangu.dev.</div>
 <div style="margin-top:6px;font-family:${DATA};font-size:11px;letter-spacing:0.04em;line-height:1.7;color:${C.muted};">${escapeHtml(record.id)}<br>${record.hex} &nbsp;·&nbsp; ${escapeHtml(topic.label)}<br>${received}</div>
 </td>
 </tr>

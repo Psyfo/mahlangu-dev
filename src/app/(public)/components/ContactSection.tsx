@@ -34,18 +34,12 @@ const topics = [
   {
     id: 'business',
     label: 'a project or contract',
-    placeholder: 'What are we building? A short note is enough.',
-  },
-  {
-    id: 'career',
-    label: 'a career question',
-    placeholder:
-      'Where are you stuck? The roles you want and what you have tried so far.',
+    placeholder: 'What are we building?',
   },
   {
     id: 'hello',
     label: 'something else',
-    placeholder: 'Say hello.',
+    placeholder: 'Your message',
   },
 ] as const;
 
@@ -100,7 +94,7 @@ export default function ContactSection() {
         className='space-y-3 mb-8 text-[var(--color-foreground)]/70 text-base'
       >
         <p>
-          Company work (contracts, embedded engineering, advisory) runs through{' '}
+          For contract or embedded work, this form goes to the{' '}
           <a
             href='https://afrogenitor.com'
             target='_blank'
@@ -110,12 +104,8 @@ export default function ContactSection() {
             className='text-[var(--color-accent)] hover:underline'
           >
             Afrogenitor
-          </a>
-          , and this form lands in that same inbox.
-        </p>
-        <p>
-          Students and early-career engineers: if you are wondering how to get
-          replies from recruiters and companies, ask. I answer those too.
+          </a>{' '}
+          inbox. Anything else is welcome too.
         </p>
       </motion.div>
 
@@ -142,8 +132,7 @@ export default function ContactSection() {
               ✓ Message sent
             </p>
             <p className='text-[var(--color-foreground)]/60 text-sm'>
-              It is in the Afrogenitor inbox. Expect a reply within two working
-              days.
+              You should hear back within two working days.
             </p>
           </div>
         ) : (
