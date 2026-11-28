@@ -7,7 +7,7 @@
 # Coolify keeps old images until its cleanup runs, which is how the server's
 # disk filled on 2026-11-15.
 #
-# Secrets (ZEPTOMAIL_TOKEN and friends) are runtime-only env vars in Coolify
+# Secrets (ZOHO_CPAAS_EMAIL_API_KEY) are runtime-only env vars in Coolify
 # and are read by the contact API route at request time. The build needs none
 # of them, so none are declared here; anything declared as an ARG ends up
 # readable in `docker history`.

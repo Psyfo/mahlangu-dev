@@ -59,6 +59,14 @@ Rules:
 - One accent per surface. Accent is for marks, links, and markers, not long text on
   light backgrounds.
 - Body pairs #CDD2D6 on #201F1F and #201F1F on #D9D9D5 both pass AA.
+- **One sanctioned exception: the Afrogenitor panel.** Afrogenitor is a separate
+  company with its own brand, so the Company section shows it in its own colours
+  (sand #E6DCC8 ground, wet-sand #2A241E ink, malachite #1C6E51 accent) with its
+  real mark and wordmark, like a letterhead laid on a dark desk. Those colours stay
+  inside that panel and never leak into the rest of the site; everything around the
+  panel (heading, prompt, intro line) stays in the Prompt palette. Values mirror
+  `Psyfo/afrogenitor-web`; if Afrogenitor's brand changes, update the panel to match
+  rather than adapting it to this site.
 - Full ramps (charcoal, raisin-black, black-olive, slate-gray, eerie-black,
   midnight-green) live in `src/styles/globals.css`.
 
