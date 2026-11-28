@@ -23,7 +23,7 @@ contact form delivers to the Afrogenitor inbox.
 - **Skills** and **Areas of Interest**: current capability, not career history
 - **Projects**: featured work (BYO Pulse, uVelaphi, client builds) in a slider
 - **Contact**: terminal-window email form with a topic picker (project or contract,
-  career question, something else), plus direct channels
+  something else), plus direct channels
 - **Command palette**: keyboard navigation via Ctrl+K / Cmd+K
 
 ## Brand

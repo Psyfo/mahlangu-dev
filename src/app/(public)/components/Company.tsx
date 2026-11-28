@@ -124,22 +124,10 @@ export default function Company() {
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
-        className='mb-3 font-cmd text-[var(--color-accent)] text-sm'
+        className='mb-8 font-cmd text-[var(--color-accent)] text-sm'
       >
         <span className='text-[var(--color-foreground)]/50'>~/$</span> ssh
         afrogenitor.com
-      </motion.p>
-      <motion.p
-        initial={{ y: 24, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.5, ease: 'easeOut', delay: 0.15 }}
-        className='mb-8 max-w-2xl font-cmd text-[var(--color-foreground)]/70 text-sm md:text-base leading-relaxed'
-      >
-        This site is the personal side: what I am building and how I think.
-        Work for companies now runs through Afrogenitor, the engineering
-        company I founded in 2026. Different host, different colours, same
-        engineer.
       </motion.p>
 
       <motion.div

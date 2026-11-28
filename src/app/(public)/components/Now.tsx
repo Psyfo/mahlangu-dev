@@ -16,30 +16,30 @@ type Entry = {
 const entries: Entry[] = [
   {
     verb: 'running',
-    text: 'Afrogenitor, the Cape Town software engineering company I founded in 2026. Senior engineering, on contract or embedded.',
+    text: 'Afrogenitor, a software engineering company in Cape Town. Contract and embedded work.',
     link: { label: 'afrogenitor.com', href: 'https://afrogenitor.com', external: true },
   },
   {
     verb: 'building',
-    text: 'BYO Pulse, a city-parameterised civic platform. Bulawayo is live; the next city is warming up.',
+    text: 'BYO Pulse, a civic information platform. Bulawayo is live and more cities are planned.',
     link: { label: 'byopulse.com', href: 'https://byopulse.com', external: true },
   },
   {
     verb: 'growing',
-    text: 'uVelaphi, the Digital Ancestor: 1,100+ customs, names, dishes, and garments, and counting.',
+    text: 'uVelaphi, a library of African customs, names, dishes and garments. 1,100+ entries so far.',
     link: { label: 'uvelaphi.com', href: 'https://uvelaphi.com', external: true },
   },
   {
     verb: 'embedded',
-    text: 'as a senior engineer with a Cape Town product agency, through Afrogenitor: client delivery, technical discovery, and AI governance.',
+    text: 'with a product agency in Cape Town as a senior engineer, through Afrogenitor.',
   },
   {
     verb: 'exploring',
-    text: 'agentic systems that earn trust: grounded answers, eval gates in CI, humans in the loop.',
+    text: 'agentic systems with grounded answers, evals in CI and human review.',
   },
   {
     verb: 'for-work',
-    text: 'contracts, embedded engineering, and advisory go through Afrogenitor.',
+    text: 'contract and embedded work goes through Afrogenitor.',
     link: { label: 'start a conversation', href: 'https://afrogenitor.com/#contact', external: true },
   },
 ];
