@@ -1,5 +1,6 @@
 import CommandPalette from '@/components/CommandPalette';
 
+import Company from './components/Company';
 import ContactSection from './components/ContactSection';
 import HeroSection2 from './components/HeroSection2';
 import Interests from './components/Interests';
@@ -14,6 +15,7 @@ export default function HomePage() {
       <main className='min-h-screen'>
         <HeroSection2 />
         <Now />
+        <Company />
         <TechnicalSkills />
         <Projects />
         <Interests />

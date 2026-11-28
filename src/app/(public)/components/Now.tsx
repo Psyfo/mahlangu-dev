@@ -15,6 +15,11 @@ type Entry = {
 // actually curls it; update both together.
 const entries: Entry[] = [
   {
+    verb: 'running',
+    text: 'Afrogenitor, the Cape Town software engineering company I founded in 2026. Senior engineering, on contract or embedded.',
+    link: { label: 'afrogenitor.com', href: 'https://afrogenitor.com', external: true },
+  },
+  {
     verb: 'building',
     text: 'BYO Pulse, a city-parameterised civic platform. Bulawayo is live; the next city is warming up.',
     link: { label: 'byopulse.com', href: 'https://byopulse.com', external: true },
@@ -25,17 +30,17 @@ const entries: Entry[] = [
     link: { label: 'uvelaphi.com', href: 'https://uvelaphi.com', external: true },
   },
   {
-    verb: 'shipping',
-    text: 'design-led sites and storefronts for clients, end to end: architecture, build, deploy.',
+    verb: 'embedded',
+    text: 'as a senior engineer with a Cape Town product agency, through Afrogenitor: client delivery, technical discovery, and AI governance.',
   },
   {
     verb: 'exploring',
     text: 'agentic systems that earn trust: grounded answers, eval gates in CI, humans in the loop.',
   },
   {
-    verb: 'open-to',
-    text: 'contract work, collaborations, and interesting problems.',
-    link: { label: 'get in touch', href: '#contact' },
+    verb: 'for-work',
+    text: 'contracts, embedded engineering, and advisory go through Afrogenitor.',
+    link: { label: 'start a conversation', href: 'https://afrogenitor.com/#contact', external: true },
   },
 ];
 
@@ -53,7 +58,7 @@ export default function Now() {
         <span className='text-[var(--color-foreground)]/50'>~/$</span> cat
         now.md
         <span className='ml-3 text-[var(--color-foreground)]/40'>
-          # 2026-08
+          # 2026-11
         </span>
       </motion.p>
       <ul className='space-y-5'>

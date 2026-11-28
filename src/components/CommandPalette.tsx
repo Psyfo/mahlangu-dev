@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 const sections = [
   { id: 'hero-section', label: 'Home' },
   { id: 'now', label: 'Now' },
+  { id: 'company', label: 'Company (Afrogenitor)' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'interests', label: 'Areas of Interest' },
@@ -64,6 +65,16 @@ export default function CommandPalette() {
             {section.label}
           </Command.Item>
         ))}
+        <Command.Item
+          value='Open afrogenitor.com work business contract'
+          onSelect={() => {
+            window.open('https://afrogenitor.com', '_blank', 'noopener');
+            setOpen(false);
+          }}
+          className='hover:bg-[var(--color-accent)]/10 px-4 py-2 border-[var(--color-border)] border-t text-[var(--color-accent)] cursor-pointer'
+        >
+          Open afrogenitor.com ↗
+        </Command.Item>
       </Command.List>
     </Command.Dialog>
   );
