@@ -13,6 +13,13 @@ const structuredData = {
   description:
     'Senior full stack engineer building event-driven backends and AI-native systems: grounded agents, LLM workflows, and platforms kept boring in production.',
   jobTitle: 'Senior Full Stack Engineer',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Afrogenitor (Pty) Ltd',
+    url: 'https://afrogenitor.com',
+    email: 'contact@afrogenitor.com',
+    founder: { '@type': 'Person', name: 'Sipho Omotola Mahlangu' },
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Cape Town',
@@ -44,7 +51,7 @@ export const metadata = {
   metadataBase: new URL('https://mahlangu.dev'),
   title: 'Sipho Mahlangu · Senior Full Stack Engineer | AI & Distributed Systems',
   description:
-    'I build event-driven backends and AI-native systems, and keep them boring in production. Currently building BYO Pulse and uVelaphi. Open for contract work and collaborations.',
+    'I build event-driven backends and AI-native systems, and keep them boring in production. Founder of Afrogenitor, a Cape Town software engineering company: senior engineering on contract or embedded.',
   keywords: [
     'Senior Full Stack Engineer',
     'AI Engineer',
@@ -61,12 +68,13 @@ export const metadata = {
     'Sipho Omotola Mahlangu',
     'Sipho Mahlangu',
     'mahlangu.dev',
+    'Afrogenitor',
   ],
   openGraph: {
     title:
       'Sipho Mahlangu · Senior Full Stack Engineer | AI & Distributed Systems',
     description:
-      'I build event-driven backends and AI-native systems, and keep them boring in production. Currently building BYO Pulse and uVelaphi.',
+      'I build event-driven backends and AI-native systems, and keep them boring in production. Founder of Afrogenitor. Currently building BYO Pulse and uVelaphi.',
     url: 'https://mahlangu.dev',
     siteName: 'Sipho Mahlangu',
     images: [
@@ -85,7 +93,7 @@ export const metadata = {
     title:
       'Sipho Mahlangu · Senior Full Stack Engineer | AI & Distributed Systems',
     description:
-      'I build event-driven backends and AI-native systems, and keep them boring in production. Currently building BYO Pulse and uVelaphi.',
+      'I build event-driven backends and AI-native systems, and keep them boring in production. Founder of Afrogenitor. Currently building BYO Pulse and uVelaphi.',
     images: ['https://mahlangu.dev/images/og-card.png'],
   },
 };

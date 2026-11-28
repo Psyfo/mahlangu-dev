@@ -76,7 +76,14 @@ export default function HeroSection2() {
           className='mt-6 max-w-xl font-cmd text-[var(--color-foreground)]/60 text-sm leading-relaxed'
         >
           I design event-driven backends and AI-native systems, and I keep them
-          boring in production.
+          boring in production. Founder of{' '}
+          <a
+            href='#company'
+            className='text-[var(--color-foreground)]/85 hover:text-[var(--color-accent)] underline decoration-[var(--color-accent)]/60 underline-offset-4 transition-colors'
+          >
+            Afrogenitor
+          </a>
+          .
           <span
             aria-hidden
             className='inline-block bg-[var(--color-accent)] blink ml-1.5 w-[0.5em] h-[0.95em] align-[-0.1em]'
@@ -89,8 +96,18 @@ export default function HeroSection2() {
           className='flex flex-wrap items-center gap-3 mt-8'
         >
           <a
-            href='#contact'
+            href='https://afrogenitor.com'
+            target='_blank'
+            rel='noopener noreferrer'
+            data-umami-event='afrogenitor-click'
+            data-umami-event-source='hero'
             className='bg-[var(--color-accent)] hover:opacity-90 px-5 py-2.5 rounded font-cmd text-[var(--color-accent-contrast)] text-sm transition-opacity'
+          >
+            Work with Afrogenitor ↗
+          </a>
+          <a
+            href='#contact'
+            className='hover:bg-[var(--color-accent)]/5 px-5 py-2.5 border border-[var(--color-border)] hover:border-[var(--color-accent)] rounded font-cmd text-[var(--color-foreground)]/80 text-sm transition-colors'
           >
             Get in touch
           </a>

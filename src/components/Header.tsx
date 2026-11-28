@@ -14,7 +14,17 @@ export default function Header() {
         </span>
         mahlangu<span className='text-[var(--color-accent)]'>.dev</span>
       </a>
-      <span className='flex items-center gap-3 text-[var(--color-foreground)]/70 text-sm'>
+      <span className='flex items-center gap-4 text-[var(--color-foreground)]/70 text-sm'>
+        <a
+          href='https://afrogenitor.com'
+          target='_blank'
+          rel='noopener noreferrer'
+          data-umami-event='afrogenitor-click'
+          data-umami-event-source='header'
+          className='hover:text-[var(--color-accent)] transition-colors'
+        >
+          <span className='hidden sm:inline'>for work: </span>afrogenitor ↗
+        </a>
         <button
           className='hidden sm:flex items-center gap-2 hover:text-[var(--color-accent)] transition-colors cursor-pointer'
           onClick={() =>
