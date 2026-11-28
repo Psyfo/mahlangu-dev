@@ -1,6 +1,22 @@
 import { NextResponse } from 'next/server';
 
-const ZEPTOMAIL_TEMPLATE_URL = 'https://api.zeptomail.eu/v1.1/email/template';
+import {
+  contactEmailHtml,
+  contactEmailSubject,
+  contactEmailText,
+  isTopic,
+  recordId,
+  type ContactRecord,
+} from './email';
+
+// Contact-form messages are delivered to the Afrogenitor inbox through Zoho
+// CPaaS (Zoho's transactional email API), the same account afrogenitor.com
+// uses. Only the API key is a secret; the rest have working defaults.
+const BASE_URL = process.env.ZOHO_CPAAS_BASE_URL ?? 'https://cpaas.zoho.eu';
+const FROM_ADDRESS = process.env.CONTACT_FROM_ADDRESS ?? 'contact@afrogenitor.com';
+const TO_ADDRESS = process.env.CONTACT_TO_ADDRESS ?? 'contact@afrogenitor.com';
+const AUTH_PREFIX = 'Zoho-enczapikey';
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Simple per-IP rate limit; fine for a single long-lived Node process
@@ -21,12 +37,14 @@ function rateLimited(ip: string): boolean {
 }
 
 export async function POST(req: Request) {
-  const token = process.env.ZEPTOMAIL_TOKEN;
-  const toAddress = process.env.CONTACT_TO_ADDRESS;
-  if (!token || !toAddress) {
-    console.error('Contact form is missing ZeptoMail configuration');
+  const apiKey = process.env.ZOHO_CPAAS_EMAIL_API_KEY?.trim();
+  if (!apiKey) {
+    console.error('Contact form is missing ZOHO_CPAAS_EMAIL_API_KEY');
     return NextResponse.json(
-      { error: 'Contact form is not configured. Please email me directly.' },
+      {
+        error:
+          'Contact form is not configured. Please email contact@afrogenitor.com directly.',
+      },
       { status: 503 },
     );
   }
@@ -42,6 +60,8 @@ export async function POST(req: Request) {
   const email = String(body.email ?? '').trim();
   const message = String(body.message ?? '').trim();
   const honeypot = String(body.company ?? '').trim();
+  const topicInput = String(body.topic ?? '').trim();
+  const topic = isTopic(topicInput) ? topicInput : 'hello';
 
   // Bots fill the hidden field; pretend success and drop it
   if (honeypot) {
@@ -64,42 +84,66 @@ export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
   if (rateLimited(ip)) {
     return NextResponse.json(
-      { error: 'Too many messages — please try again later or email me directly.' },
+      {
+        error:
+          'Too many messages. Please try again later or email contact@afrogenitor.com directly.',
+      },
       { status: 429 },
     );
   }
 
-  const res = await fetch(ZEPTOMAIL_TEMPLATE_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Zoho-enczapikey ${token}`,
-    },
-    body: JSON.stringify({
-      template_alias: process.env.ZEPTOMAIL_TEMPLATE_ALIAS ?? 'portfolio-contact',
-      from: {
-        address: process.env.ZEPTOMAIL_FROM_ADDRESS ?? 'no-reply@mahlangu.dev',
-        name: 'mahlangu.dev',
-      },
-      to: [{ email_address: { address: toAddress, name: 'Sipho Mahlangu' } }],
-      reply_to: [{ address: email, name }],
-      merge_info: {
-        name,
-        email,
-        message,
-        submitted_at: new Date().toUTCString(),
-      },
-    }),
-  });
+  const receivedAt = new Date().toISOString();
+  const record: ContactRecord = {
+    ...recordId(name, email, message, receivedAt),
+    name,
+    email,
+    message,
+    topic,
+    receivedAt,
+  };
 
-  if (!res.ok) {
-    const detail = await res.text().catch(() => '');
-    console.error(`ZeptoMail send failed (${res.status}): ${detail}`);
+  let res: Response;
+  try {
+    res = await fetch(new URL('/v1.1/email', BASE_URL), {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        authorization: apiKey.startsWith(AUTH_PREFIX) ? apiKey : `${AUTH_PREFIX} ${apiKey}`,
+      },
+      body: JSON.stringify({
+        from: { address: FROM_ADDRESS, name: 'mahlangu.dev' },
+        to: [{ email_address: { address: TO_ADDRESS, name: 'Afrogenitor' } }],
+        reply_to: [{ address: email, name }],
+        subject: contactEmailSubject(record),
+        htmlbody: contactEmailHtml(record),
+        textbody: contactEmailText(record),
+        client_reference: record.id,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (err) {
+    console.error('Zoho CPaaS request failed', err);
     return NextResponse.json(
-      { error: 'Could not send your message right now. Please email me directly.' },
+      {
+        error:
+          'Could not send your message right now. Please email contact@afrogenitor.com directly.',
+      },
       { status: 502 },
     );
   }
 
-  return NextResponse.json({ ok: true });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    console.error(`Zoho CPaaS rejected the message (${res.status}): ${detail}`);
+    return NextResponse.json(
+      {
+        error:
+          'Could not send your message right now. Please email contact@afrogenitor.com directly.',
+      },
+      { status: 502 },
+    );
+  }
+
+  return NextResponse.json({ ok: true, id: record.id });
 }

@@ -7,8 +7,13 @@ import SectionHeading from './SectionHeading';
 
 const links = [
   {
-    label: 'omotola@mahlangu.dev',
-    href: 'mailto:omotola@mahlangu.dev',
+    label: 'afrogenitor.com',
+    href: 'https://afrogenitor.com',
+    note: 'company',
+  },
+  {
+    label: 'contact@afrogenitor.com',
+    href: 'mailto:contact@afrogenitor.com',
     note: 'email',
   },
   {
@@ -23,6 +28,28 @@ const links = [
   },
 ];
 
+// Keys must match TOPICS in src/app/api/contact/email.ts; the API labels the
+// email with whichever one was picked.
+const topics = [
+  {
+    id: 'business',
+    label: 'a project or contract',
+    placeholder: 'What are we building? A short note is enough.',
+  },
+  {
+    id: 'career',
+    label: 'a career question',
+    placeholder:
+      'Where are you stuck? The roles you want and what you have tried so far.',
+  },
+  {
+    id: 'hello',
+    label: 'something else',
+    placeholder: 'Say hello.',
+  },
+] as const;
+
+type TopicId = (typeof topics)[number]['id'];
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const inputClasses =
@@ -31,6 +58,8 @@ const inputClasses =
 export default function ContactSection() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const [topic, setTopic] = useState<TopicId>('business');
+  const activeTopic = topics.find((t) => t.id === topic) ?? topics[0];
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,7 +72,7 @@ export default function ContactSection() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, topic }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -63,17 +92,32 @@ export default function ContactSection() {
       className='mx-auto px-6 py-20 border-[var(--color-border)] border-t max-w-2xl'
     >
       <SectionHeading>Contact</SectionHeading>
-      <motion.p
+      <motion.div
         initial={{ y: 24, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
-        className='mb-8 text-[var(--color-foreground)]/70 text-base'
+        className='space-y-3 mb-8 text-[var(--color-foreground)]/70 text-base'
       >
-        Building something that needs a solid backend, or an AI feature that
-        has to behave in production? Tell me about it. Contract work,
-        collaborations, and interesting problems all welcome.
-      </motion.p>
+        <p>
+          Company work (contracts, embedded engineering, advisory) runs through{' '}
+          <a
+            href='https://afrogenitor.com'
+            target='_blank'
+            rel='noopener noreferrer'
+            data-umami-event='afrogenitor-click'
+            data-umami-event-source='contact-intro'
+            className='text-[var(--color-accent)] hover:underline'
+          >
+            Afrogenitor
+          </a>
+          , and this form lands in that same inbox.
+        </p>
+        <p>
+          Students and early-career engineers: if you are wondering how to get
+          replies from recruiters and companies, ask. I answer those too.
+        </p>
+      </motion.div>
 
       {/* Terminal-window form */}
       <motion.div
@@ -88,7 +132,7 @@ export default function ContactSection() {
           <span className='bg-[var(--color-foreground)]/20 rounded-full w-2.5 h-2.5' />
           <span className='bg-[var(--color-accent)] rounded-full w-2.5 h-2.5' />
           <span className='ml-2 font-cmd text-[var(--color-foreground)]/50 text-xs'>
-            ~/contact — send-message
+            ~/contact · send-message
           </span>
         </div>
 
@@ -98,12 +142,13 @@ export default function ContactSection() {
               ✓ Message sent
             </p>
             <p className='text-[var(--color-foreground)]/60 text-sm'>
-              Thanks for reaching out — I&apos;ll get back to you soon.
+              It is in the Afrogenitor inbox. Expect a reply within two working
+              days.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className='space-y-4 p-6'>
-            {/* Honeypot — humans never see or fill this */}
+            {/* Honeypot: humans never see or fill this */}
             <input
               type='text'
               name='company'
@@ -112,6 +157,36 @@ export default function ContactSection() {
               aria-hidden='true'
               className='hidden'
             />
+            <fieldset>
+              <legend className='block mb-1.5 font-cmd text-[var(--color-accent)] text-xs'>
+                $ about:
+              </legend>
+              <div className='flex flex-wrap gap-2'>
+                {topics.map((t) => {
+                  const active = t.id === topic;
+                  return (
+                    <label
+                      key={t.id}
+                      className={`px-3 py-1.5 border rounded font-cmd text-sm transition-colors cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--color-accent)]/50 ${
+                        active
+                          ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/10 text-[var(--color-accent)]'
+                          : 'border-[var(--color-border)] text-[var(--color-foreground)]/70 hover:border-[var(--color-accent)]/50'
+                      }`}
+                    >
+                      <input
+                        type='radio'
+                        name='topic'
+                        value={t.id}
+                        checked={active}
+                        onChange={() => setTopic(t.id)}
+                        className='sr-only'
+                      />
+                      {t.label}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
             <div className='gap-4 grid grid-cols-1 sm:grid-cols-2'>
               <label className='block'>
                 <span className='block mb-1.5 font-cmd text-[var(--color-accent)] text-xs'>
@@ -150,7 +225,7 @@ export default function ContactSection() {
                 minLength={10}
                 maxLength={5000}
                 rows={5}
-                placeholder='What are we building?'
+                placeholder={activeTopic.placeholder}
                 className={`${inputClasses} resize-y`}
               />
             </label>
